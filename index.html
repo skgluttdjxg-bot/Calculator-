@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ফলস সিলিং গ্রিড ও বোর্ড ক্যালকুলেটর - ইশতিয়াক হাসান রিয়াদ</title>
+    <title>ফলস সিলিং গ্রিড ও বোর্ড ক্যালকুলেটর - ISTIAK HASAN REYAD</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Hind Siliguri for Bangla & Inter for crisp English numbers -->
@@ -109,7 +109,7 @@
             <div class="relative w-32 h-32 mx-auto flex items-center justify-center">
                 <div class="absolute inset-0 rounded-full border-2 border-blue-400 pulse-ring"></div>
                 <div class="w-28 h-28 rounded-full p-1 bg-gradient-to-tr from-blue-500 via-cyan-400 to-emerald-400 shadow-2xl overflow-hidden">
-                    <img id="splashAvatar" src="1000113479.jpg" alt="ইশতিয়াক হাসান রিয়াদ" class="w-full h-full object-cover object-top rounded-full bg-slate-800">
+                    <img id="splashAvatar" src="1000113479.jpg" alt="ISTIAK HASAN REYAD" class="w-full h-full object-cover object-top rounded-full bg-slate-800">
                 </div>
             </div>
 
@@ -117,11 +117,11 @@
                 <span class="inline-block px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-semibold tracking-wider">
                     স্বাগতম • ফলস সিলিং ক্যালকুলেটর
                 </span>
-                <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-wide pt-1">
-                    ইশতিয়াক হাসান রিয়াদ
+                <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-wide pt-1 num-font">
+                    ISTIAK HASAN REYAD
                 </h1>
                 <p class="text-xs sm:text-sm text-slate-300 font-medium tracking-wide num-font">
-                    Developed by Ishtiaq Hasan Reyad
+                    Developed by Istiak Hasan Reyad
                 </p>
             </div>
 
@@ -156,20 +156,20 @@
                 </div>
                 <button onclick="resetDefaults()" class="text-xs bg-white/10 hover:bg-white/20 active:bg-white/25 px-3 py-2 rounded-xl transition flex items-center gap-1.5 border border-white/15">
                     <i class="fa-solid fa-rotate-right"></i>
-                    <span>রিসেট (0)</span>
+                    <span>রিসেট</span>
                 </button>
             </div>
 
             <!-- Developer Profile Card / Badge (Permanent Photo, No Change Option) -->
             <div class="pt-2.5 flex items-center gap-2.5">
-                <img id="headerAvatar" src="1000113479.jpg" alt="ইশতিয়াক হাসান রিয়াদ"
+                <img id="headerAvatar" src="1000113479.jpg" alt="ISTIAK HASAN REYAD"
                     class="w-10 h-10 rounded-full object-cover object-top border-2 border-cyan-400 bg-slate-800 flex-shrink-0">
                 <div>
                     <div class="flex items-center gap-1.5">
-                        <span class="text-xs sm:text-sm font-bold text-white text-glow">ইশতিয়াক হাসান রিয়াদ</span>
+                        <span class="text-xs sm:text-sm font-bold text-white text-glow num-font">ISTIAK HASAN REYAD</span>
                         <i class="fa-solid fa-circle-check text-cyan-400 text-xs"></i>
                     </div>
-                    <p class="text-[10px] text-slate-300 num-font text-glow">Developed by Ishtiaq Hasan Reyad</p>
+                    <p class="text-[10px] text-slate-300 num-font text-glow">Developed by Istiak Hasan Reyad</p>
                 </div>
             </div>
         </div>
@@ -224,8 +224,7 @@
                     </label>
                     <select id="boardPresetSelect" onchange="handleBoardDropdownChange()"
                         class="w-full text-sm sm:text-base font-bold text-white bg-slate-950/65 border border-cyan-400/35 focus:border-cyan-400 rounded-xl px-3.5 py-3 outline-none transition">
-                        <option value="" selected class="bg-slate-900 text-slate-300">-- বোর্ডের মাপ সিলেক্ট করুন --</option>
-                        <option value="2x2" class="bg-slate-900 text-white">2 × 2 ফিট (স্ট্যান্ডার্ড বোর্ড)</option>
+                        <option value="2x2" selected class="bg-slate-900 text-white">2 × 2 ফিট (স্ট্যান্ডার্ড বোর্ড)</option>
                         <option value="2x4" class="bg-slate-900 text-white">2 × 4 ফিট (বড় বোর্ড)</option>
                         <option value="9inx9ft" class="bg-slate-900 text-white">9 ইঞ্চি × 9 ফিট (প্যানেল / স্ট্রিপ বোর্ড)</option>
                         <option value="custom" class="bg-slate-900 text-white">কাস্টম মাপ (নিজে লিখুন)</option>
@@ -235,12 +234,12 @@
                 <div id="customBoardBox" class="hidden mt-3 p-3.5 bg-indigo-950/55 border border-indigo-400/30 rounded-xl grid grid-cols-2 gap-3">
                     <div>
                         <label for="customBoardW" class="block text-xs font-bold text-indigo-200 mb-1">বোর্ডের প্রস্থ (ফিট)</label>
-                        <input type="number" id="customBoardW" value="0" placeholder="0" min="0" step="0.25" onfocus="clearZeroOnFocus(this)" oninput="calculate()"
+                        <input type="number" id="customBoardW" value="2" placeholder="0" min="0" step="0.25" onfocus="clearZeroOnFocus(this)" oninput="calculate()"
                             class="w-full text-base font-bold text-white bg-slate-950/70 border border-indigo-400/40 focus:border-cyan-400 rounded-xl px-3 py-2 outline-none num-font">
                     </div>
                     <div>
                         <label for="customBoardL" class="block text-xs font-bold text-indigo-200 mb-1">বোর্ডের দৈর্ঘ্য (ফিট)</label>
-                        <input type="number" id="customBoardL" value="0" placeholder="0" min="0" step="0.25" onfocus="clearZeroOnFocus(this)" oninput="calculate()"
+                        <input type="number" id="customBoardL" value="2" placeholder="0" min="0" step="0.25" onfocus="clearZeroOnFocus(this)" oninput="calculate()"
                             class="w-full text-base font-bold text-white bg-slate-950/70 border border-indigo-400/40 focus:border-cyan-400 rounded-xl px-3 py-2 outline-none num-font">
                     </div>
                 </div>
@@ -250,22 +249,22 @@
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div>
                         <label for="mainTLength" class="block text-xs font-semibold text-slate-200 mb-1 text-glow">মেইন টি দৈর্ঘ্য (ফিট)</label>
-                        <input type="number" id="mainTLength" value="0" placeholder="0" min="0" step="1" onfocus="clearZeroOnFocus(this)" oninput="calculate()"
+                        <input type="number" id="mainTLength" value="12" placeholder="12" min="0" step="1" onfocus="clearZeroOnFocus(this)" oninput="calculate()"
                             class="w-full text-base font-bold text-white bg-slate-950/55 border border-white/25 focus:border-cyan-400 rounded-xl px-3 py-2 outline-none num-font">
                     </div>
                     <div>
                         <label for="crossTLength" class="block text-xs font-semibold text-slate-200 mb-1 text-glow">ক্রস টি দৈর্ঘ্য (ফিট)</label>
-                        <input type="number" id="crossTLength" value="0" placeholder="0" min="0" step="0.5" onfocus="clearZeroOnFocus(this)" oninput="calculate()"
+                        <input type="number" id="crossTLength" value="2" placeholder="2" min="0" step="0.5" onfocus="clearZeroOnFocus(this)" oninput="calculate()"
                             class="w-full text-base font-bold text-white bg-slate-950/55 border border-white/25 focus:border-cyan-400 rounded-xl px-3 py-2 outline-none num-font">
                     </div>
                     <div>
                         <label for="wallAngleLength" class="block text-xs font-semibold text-slate-200 mb-1 text-glow">ওয়াল এঙ্গেল (ফিট)</label>
-                        <input type="number" id="wallAngleLength" value="0" placeholder="0" min="0" step="1" onfocus="clearZeroOnFocus(this)" oninput="calculate()"
+                        <input type="number" id="wallAngleLength" value="10" placeholder="10" min="0" step="1" onfocus="clearZeroOnFocus(this)" oninput="calculate()"
                             class="w-full text-base font-bold text-white bg-slate-950/55 border border-white/25 focus:border-cyan-400 rounded-xl px-3 py-2 outline-none num-font">
                     </div>
                     <div>
                         <label for="wastagePercent" class="block text-xs font-semibold text-slate-200 mb-1 text-glow">অতিরিক্ত অপচয় (%)</label>
-                        <input type="number" id="wastagePercent" value="0" placeholder="0" min="0" max="50" step="1" onfocus="clearZeroOnFocus(this)" oninput="calculate()"
+                        <input type="number" id="wastagePercent" value="5" placeholder="5" min="0" max="50" step="1" onfocus="clearZeroOnFocus(this)" oninput="calculate()"
                             class="w-full text-base font-bold text-white bg-slate-950/55 border border-white/25 focus:border-cyan-400 rounded-xl px-3 py-2 outline-none num-font">
                     </div>
                 </div>
@@ -302,7 +301,7 @@
                     </div>
                     <div>
                         <div class="text-2xl sm:text-3xl font-extrabold text-white num-font text-glow" id="resBoards">0 টি</div>
-                        <p class="text-[11px] text-sky-200/90 mt-1 text-glow" id="resBoardsSub">মাপ: 0</p>
+                        <p class="text-[11px] text-sky-200/90 mt-1 text-glow" id="resBoardsSub">মাপ: 2 × 2 ফিট</p>
                     </div>
                 </div>
 
@@ -313,7 +312,7 @@
                     </div>
                     <div>
                         <div class="text-2xl sm:text-3xl font-extrabold text-white num-font text-glow" id="resMainT">0 টি</div>
-                        <p class="text-[11px] text-amber-200/90 mt-1 text-glow" id="resMainTSub">দৈর্ঘ্য: 0 ফিট</p>
+                        <p class="text-[11px] text-amber-200/90 mt-1 text-glow" id="resMainTSub">প্রতিটি 12 ফিট লম্বা</p>
                     </div>
                 </div>
 
@@ -324,7 +323,7 @@
                     </div>
                     <div>
                         <div class="text-2xl sm:text-3xl font-extrabold text-white num-font text-glow" id="resCrossT">0 টি</div>
-                        <p class="text-[11px] text-purple-200/90 mt-1 text-glow" id="resCrossTSub">দৈর্ঘ্য: 0 ফিট</p>
+                        <p class="text-[11px] text-purple-200/90 mt-1 text-glow" id="resCrossTSub">প্রতিটি 2 ফিট লম্বা</p>
                     </div>
                 </div>
 
@@ -335,7 +334,7 @@
                     </div>
                     <div>
                         <div class="text-2xl sm:text-3xl font-extrabold text-white num-font text-glow" id="resWallAngle">0 টি</div>
-                        <p class="text-[11px] text-emerald-200/90 mt-1 text-glow" id="resWallAngleSub">দৈর্ঘ্য: 0 ফিট</p>
+                        <p class="text-[11px] text-emerald-200/90 mt-1 text-glow" id="resWallAngleSub">প্রতিটি 10 ফিট লম্বা</p>
                     </div>
                 </div>
             </div>
@@ -347,7 +346,7 @@
                     <span>কাজের সংক্ষিপ্ত বিবরণ (মই-সিস্টেম):</span>
                 </div>
                 <ul class="space-y-1.5 pl-1 text-slate-200 text-glow" id="breakdownList">
-                    <li>মাপ বসালে হিসাবের বিবরণ এখানে দেখাবে।</li>
+                    <li>ঘরের দৈর্ঘ্য ও প্রস্থ বসালে হিসাবের বিবরণ এখানে দেখাবে।</li>
                 </ul>
             </div>
         </section>
@@ -380,7 +379,7 @@
                     <canvas id="gridCanvas" class="max-w-full rounded-lg"></canvas>
                 </div>
                 <p id="diagramCaption" class="text-xs text-slate-300 mt-2.5 text-center">
-                    মাপ বসালে সিলিং গ্রিড নকশা এখানে দেখাবে।
+                    ঘরের মাপ বসালে সিলিং গ্রিড নকশা এখানে দেখাবে।
                 </p>
             </div>
         </section>
@@ -478,8 +477,8 @@
 
         <!-- Developer Footer Credit -->
         <footer class="floating-panel rounded-2xl py-3 px-4 text-center text-xs text-slate-200 space-y-1 text-glow">
-            <p class="font-bold text-white">তৈরি করেছেন: ইশতিয়াক হাসান রিয়াদ</p>
-            <p class="num-font text-[11px] text-slate-300">Developed by Ishtiaq Hasan Reyad • False Ceiling Calculator</p>
+            <p class="font-bold text-white num-font">তৈরি করেছেন: ISTIAK HASAN REYAD</p>
+            <p class="num-font text-[11px] text-slate-300">Developed by Istiak Hasan Reyad • False Ceiling Calculator</p>
         </footer>
 
     </main>
@@ -580,14 +579,14 @@
         function resetDefaults() {
             document.getElementById('roomLength').value = '0';
             document.getElementById('roomWidth').value = '0';
-            document.getElementById('boardPresetSelect').value = '';
+            document.getElementById('boardPresetSelect').value = '2x2';
             document.getElementById('customBoardBox').classList.add('hidden');
-            document.getElementById('customBoardW').value = '0';
-            document.getElementById('customBoardL').value = '0';
-            document.getElementById('mainTLength').value = '0';
-            document.getElementById('crossTLength').value = '0';
-            document.getElementById('wallAngleLength').value = '0';
-            document.getElementById('wastagePercent').value = '0';
+            document.getElementById('customBoardW').value = '2';
+            document.getElementById('customBoardL').value = '2';
+            document.getElementById('mainTLength').value = '12';
+            document.getElementById('crossTLength').value = '2';
+            document.getElementById('wallAngleLength').value = '10';
+            document.getElementById('wastagePercent').value = '5';
 
             document.getElementById('rateBoard').value = '0';
             document.getElementById('rateMainT').value = '0';
@@ -599,7 +598,7 @@
             toggleMistriBox();
 
             calculate();
-            showToast('সব মাপ 0 করা হয়েছে');
+            showToast('ডিফল্ট সেটিংস রিসেট করা হয়েছে');
         }
 
         function calculate() {
@@ -632,7 +631,7 @@
             let mainSpacing = 0;
             let crossSpacing = 0;
             let perimeter = 0;
-            let boardLabel = '0';
+            let boardLabel = boardDim ? boardDim.label : '2 × 2 ফিট';
 
             if (hasRoom && boardDim) {
                 const { bW, bL, label } = boardDim;
@@ -667,24 +666,16 @@
             }
 
             document.getElementById('resBoards').textContent = `${finalBoards} টি`;
-            document.getElementById('resBoardsSub').innerHTML = boardDim
-                ? `মাপ: <span class="num-font">${boardLabel}</span> (<span class="num-font">${fmtNum(wastage)}%</span> অপচয়সহ)`
-                : 'মাপ: <span class="num-font">0</span>';
+            document.getElementById('resBoardsSub').innerHTML = `মাপ: <span class="num-font">${boardLabel}</span>`;
 
             document.getElementById('resMainT').textContent = `${finalMainTPcs} টি`;
-            document.getElementById('resMainTSub').innerHTML = (!isNaN(rawMainT) && rawMainT > 0)
-                ? `প্রতিটি <span class="num-font">${fmtNum(mainTStd)}</span> ফিট লম্বা`
-                : 'দৈর্ঘ্য: <span class="num-font">0</span> ফিট';
+            document.getElementById('resMainTSub').innerHTML = `প্রতিটি <span class="num-font">${fmtNum(mainTStd)}</span> ফিট লম্বা`;
 
             document.getElementById('resCrossT').textContent = `${finalCrossTPcs} টি`;
-            document.getElementById('resCrossTSub').innerHTML = (!isNaN(rawCrossT) && rawCrossT > 0)
-                ? `প্রতিটি <span class="num-font">${fmtNum(crossTStd)}</span> ফিট লম্বা`
-                : 'দৈর্ঘ্য: <span class="num-font">0</span> ফিট';
+            document.getElementById('resCrossTSub').innerHTML = `প্রতিটি <span class="num-font">${fmtNum(crossTStd)}</span> ফিট লম্বা`;
 
             document.getElementById('resWallAngle').textContent = `${finalWallAnglePcs} টি`;
-            document.getElementById('resWallAngleSub').innerHTML = (!isNaN(rawWallAngle) && rawWallAngle > 0)
-                ? `প্রতিটি <span class="num-font">${fmtNum(wallAngleStd)}</span> ফিট লম্বা`
-                : 'দৈর্ঘ্য: <span class="num-font">0</span> ফিট';
+            document.getElementById('resWallAngleSub').innerHTML = `প্রতিটি <span class="num-font">${fmtNum(wallAngleStd)}</span> ফিট লম্বা`;
 
             // Cost Calculation
             const rBoard = Math.max(0, parseFloat(document.getElementById('rateBoard').value) || 0);
@@ -784,11 +775,11 @@
 4. ওয়াল এঙ্গেল (${fmtNum(wallAngleStd)} ফিট): ${finalWallAnglePcs} টি
 5. হ্যাঙ্গার/ফাস্টেনার (আনুমানিক): ${totalHangers} টি
 ${costShareSection}
-👤 তৈরি করেছেন: ইশতিয়াক হাসান রিয়াদ`;
+👤 তৈরি করেছেন: ISTIAK HASAN REYAD`;
 
                 drawGridDiagram(L, W, mainSpacing, crossSpacing);
             } else {
-                document.getElementById('breakdownList').innerHTML = '<li>মাপ বসালে হিসাবের বিবরণ এখানে দেখাবে।</li>';
+                document.getElementById('breakdownList').innerHTML = '<li>ঘরের দৈর্ঘ্য ও প্রস্থ বসালে হিসাবের বিবরণ এখানে দেখাবে।</li>';
                 latestSummaryText = '';
                 drawEmptyGridDiagram();
             }
@@ -814,7 +805,7 @@ ${costShareSection}
             ctx.fillStyle = '#94a3b8';
             ctx.font = '600 13px "Hind Siliguri", "Inter", sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('মাপ বসালে সিলিং গ্রিড নকশা এখানে দেখাবে', canvasW / 2, canvasH / 2);
+            ctx.fillText('ঘরের মাপ বসালে সিলিং গ্রিড নকশা এখানে দেখাবে', canvasW / 2, canvasH / 2);
         }
 
         function drawGridDiagram(L, W, mainSpacing, crossSpacing) {
@@ -900,7 +891,7 @@ ${costShareSection}
 
         function copyEstimate() {
             if (!latestSummaryText) {
-                showToast('আগে ঘরের মাপ ও বোর্ডের মাপ বসান');
+                showToast('আগে ঘরের মাপ বসান');
                 return;
             }
             const textArea = document.createElement('textarea');
@@ -921,7 +912,7 @@ ${costShareSection}
 
         function shareWhatsApp() {
             if (!latestSummaryText) {
-                showToast('আগে ঘরের মাপ ও বোর্ডের মাপ বসান');
+                showToast('আগে ঘরের মাপ বসান');
                 return;
             }
             const url = `https://wa.me/?text=${encodeURIComponent(latestSummaryText)}`;
