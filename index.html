@@ -384,6 +384,97 @@
             </div>
         </section>
 
+        <!-- Section 5: Bottom Cost Calculator (User Rates + Optional Mistri Cost) -->
+        <section class="floating-panel rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2 text-glow">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/25 border border-amber-400/35 text-amber-200 flex items-center justify-center text-sm font-bold num-font">5</span>
+                    দামের হিসাব (নিজের রেট বসান)
+                </h2>
+                <span class="text-xs text-slate-300 text-glow">টাকা (BDT)</span>
+            </div>
+
+            <!-- Per-Piece Rate Inputs (User enters own rates) -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div>
+                    <label for="rateBoard" class="block text-xs font-semibold text-sky-200 mb-1 text-glow">সিলিং বোর্ড রেট (প্রতি টি)</label>
+                    <input type="number" id="rateBoard" placeholder="0" min="0" step="1" oninput="calculate()"
+                        class="w-full text-base font-bold text-white bg-slate-950/55 border border-white/25 focus:border-cyan-400 rounded-xl px-3 py-2 outline-none num-font">
+                </div>
+                <div>
+                    <label for="rateMainT" class="block text-xs font-semibold text-amber-200 mb-1 text-glow">মেইন টি রেট (প্রতি টি)</label>
+                    <input type="number" id="rateMainT" placeholder="0" min="0" step="1" oninput="calculate()"
+                        class="w-full text-base font-bold text-white bg-slate-950/55 border border-white/25 focus:border-cyan-400 rounded-xl px-3 py-2 outline-none num-font">
+                </div>
+                <div>
+                    <label for="rateCrossT" class="block text-xs font-semibold text-purple-200 mb-1 text-glow">ক্রস টি রেট (প্রতি টি)</label>
+                    <input type="number" id="rateCrossT" placeholder="0" min="0" step="1" oninput="calculate()"
+                        class="w-full text-base font-bold text-white bg-slate-950/55 border border-white/25 focus:border-cyan-400 rounded-xl px-3 py-2 outline-none num-font">
+                </div>
+                <div>
+                    <label for="rateWallAngle" class="block text-xs font-semibold text-emerald-200 mb-1 text-glow">ওয়াল এঙ্গেল রেট (প্রতি টি)</label>
+                    <input type="number" id="rateWallAngle" placeholder="0" min="0" step="1" oninput="calculate()"
+                        class="w-full text-base font-bold text-white bg-slate-950/55 border border-white/25 focus:border-cyan-400 rounded-xl px-3 py-2 outline-none num-font">
+                </div>
+            </div>
+
+            <!-- Optional Mistri Cost Box -->
+            <div class="floating-subcard rounded-xl p-3.5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" id="includeMistriCost" onchange="toggleMistriBox()"
+                            class="w-4 h-4 rounded accent-cyan-400 cursor-pointer">
+                        <span class="text-sm font-bold text-white text-glow">মিস্ত্রি খরচ যুক্ত করুন (অপশনাল)</span>
+                    </label>
+                    <span class="text-[11px] text-slate-300">না চাইলে টিক তুলে রাখুন</span>
+                </div>
+
+                <div id="mistriCostInputs" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-white/10">
+                    <div>
+                        <label for="mistriCalcMode" class="block text-xs font-semibold text-slate-200 mb-1">হিসাবের ধরন</label>
+                        <select id="mistriCalcMode" onchange="calculate()"
+                            class="w-full text-sm font-bold text-white bg-slate-950/70 border border-white/25 focus:border-cyan-400 rounded-xl px-3 py-2 outline-none">
+                            <option value="sqft" selected class="bg-slate-900 text-white">প্রতি বর্গফুট (Sq.Ft) হিসেবে</option>
+                            <option value="fixed" class="bg-slate-900 text-white">সম্পূর্ণ কাজের এককালীন (Fixed)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="mistriRateInput" id="mistriRateLabel" class="block text-xs font-semibold text-slate-200 mb-1">মিস্ত্রি রেট (প্রতি বর্গফুট টাকা)</label>
+                        <input type="number" id="mistriRateInput" placeholder="0" min="0" step="1" oninput="calculate()"
+                            class="w-full text-base font-bold text-white bg-slate-950/70 border border-white/25 focus:border-cyan-400 rounded-xl px-3 py-2 outline-none num-font">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cost Breakdown & Grand Total -->
+            <div class="floating-subcard rounded-xl p-3.5 space-y-2 text-xs sm:text-sm">
+                <div class="flex items-center justify-between text-slate-200 text-glow">
+                    <span id="costBoardLabel">সিলিং বোর্ড খরচ:</span>
+                    <span class="font-bold text-white num-font" id="costBoardVal">0 টাকা</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-200 text-glow">
+                    <span id="costMainTLabel">মেইন টি খরচ:</span>
+                    <span class="font-bold text-white num-font" id="costMainTVal">0 টাকা</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-200 text-glow">
+                    <span id="costCrossTLabel">ক্রস টি খরচ:</span>
+                    <span class="font-bold text-white num-font" id="costCrossTVal">0 টাকা</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-200 text-glow">
+                    <span id="costWallAngleLabel">ওয়াল এঙ্গেল খরচ:</span>
+                    <span class="font-bold text-white num-font" id="costWallAngleVal">0 টাকা</span>
+                </div>
+                <div id="costMistriRow" class="hidden items-center justify-between text-cyan-200 text-glow pt-1 border-t border-white/10">
+                    <span id="costMistriLabel">মিস্ত্রি খরচ:</span>
+                    <span class="font-bold text-cyan-300 num-font" id="costMistriVal">0 টাকা</span>
+                </div>
+                <div class="pt-2.5 border-t border-white/20 flex items-center justify-between">
+                    <span class="text-sm sm:text-base font-extrabold text-white text-glow">সর্বমোট আনুমানিক খরচ:</span>
+                    <span class="text-xl sm:text-2xl font-extrabold text-emerald-300 num-font text-glow" id="grandTotalCost">0 টাকা</span>
+                </div>
+            </div>
+        </section>
+
         <!-- Developer Footer Credit -->
         <footer class="floating-panel rounded-2xl py-3 px-4 text-center text-xs text-slate-200 space-y-1 text-glow">
             <p class="font-bold text-white">তৈরি করেছেন: ইশতিয়াক হাসান রিয়াদ</p>
@@ -445,6 +536,24 @@
             calculate();
         }
 
+        function toggleMistriBox() {
+            const checked = document.getElementById('includeMistriCost').checked;
+            const box = document.getElementById('mistriCostInputs');
+            const row = document.getElementById('costMistriRow');
+            if (checked) {
+                box.classList.remove('hidden');
+                box.classList.add('grid');
+                row.classList.remove('hidden');
+                row.classList.add('flex');
+            } else {
+                box.classList.add('hidden');
+                box.classList.remove('grid');
+                row.classList.add('hidden');
+                row.classList.remove('flex');
+            }
+            calculate();
+        }
+
         function getSelectedBoardDimensions() {
             const preset = document.getElementById('boardPresetSelect').value;
             if (preset === '2x2') {
@@ -471,6 +580,16 @@
             document.getElementById('crossTLength').value = 2;
             document.getElementById('wallAngleLength').value = 10;
             document.getElementById('wastagePercent').value = 5;
+
+            document.getElementById('rateBoard').value = '';
+            document.getElementById('rateMainT').value = '';
+            document.getElementById('rateCrossT').value = '';
+            document.getElementById('rateWallAngle').value = '';
+            document.getElementById('includeMistriCost').checked = false;
+            document.getElementById('mistriCalcMode').value = 'sqft';
+            document.getElementById('mistriRateInput').value = '';
+            toggleMistriBox();
+
             calculate();
             showToast('ডিফল্ট মাপ (12 × 10 ফিট, 5% অপচয়) সেট করা হয়েছে');
         }
@@ -529,6 +648,53 @@
             document.getElementById('resWallAngle').textContent = `${finalWallAnglePcs} টি`;
             document.getElementById('resWallAngleSub').innerHTML = `প্রতিটি <span class="num-font">${fmtNum(wallAngleStd)}</span> ফিট লম্বা`;
 
+            // Cost Calculation
+            const rBoard = Math.max(0, parseFloat(document.getElementById('rateBoard').value) || 0);
+            const rMainT = Math.max(0, parseFloat(document.getElementById('rateMainT').value) || 0);
+            const rCrossT = Math.max(0, parseFloat(document.getElementById('rateCrossT').value) || 0);
+            const rWallAngle = Math.max(0, parseFloat(document.getElementById('rateWallAngle').value) || 0);
+
+            const costBoard = finalBoards * rBoard;
+            const costMainT = finalMainTPcs * rMainT;
+            const costCrossT = finalCrossTPcs * rCrossT;
+            const costWallAngle = finalWallAnglePcs * rWallAngle;
+
+            const mistriEnabled = document.getElementById('includeMistriCost').checked;
+            const mistriMode = document.getElementById('mistriCalcMode').value;
+            const mistriRate = Math.max(0, parseFloat(document.getElementById('mistriRateInput').value) || 0);
+
+            document.getElementById('mistriRateLabel').textContent = mistriMode === 'sqft'
+                ? 'মিস্ত্রি রেট (প্রতি বর্গফুট টাকা)'
+                : 'মিস্ত্রি খরচ (এককালীন টাকা)';
+
+            const costMistri = mistriEnabled
+                ? (mistriMode === 'sqft' ? roomArea * mistriRate : mistriRate)
+                : 0;
+
+            const materialsTotal = costBoard + costMainT + costCrossT + costWallAngle;
+            const grandTotal = materialsTotal + costMistri;
+
+            document.getElementById('costBoardLabel').textContent = `সিলিং বোর্ড (${finalBoards} টি × ${fmtNum(rBoard)}):`;
+            document.getElementById('costBoardVal').textContent = `${fmtNum(costBoard)} টাকা`;
+
+            document.getElementById('costMainTLabel').textContent = `মেইন টি (${finalMainTPcs} টি × ${fmtNum(rMainT)}):`;
+            document.getElementById('costMainTVal').textContent = `${fmtNum(costMainT)} টাকা`;
+
+            document.getElementById('costCrossTLabel').textContent = `ক্রস টি (${finalCrossTPcs} টি × ${fmtNum(rCrossT)}):`;
+            document.getElementById('costCrossTVal').textContent = `${fmtNum(costCrossT)} টাকা`;
+
+            document.getElementById('costWallAngleLabel').textContent = `ওয়াল এঙ্গেল (${finalWallAnglePcs} টি × ${fmtNum(rWallAngle)}):`;
+            document.getElementById('costWallAngleVal').textContent = `${fmtNum(costWallAngle)} টাকা`;
+
+            if (mistriEnabled) {
+                document.getElementById('costMistriLabel').textContent = mistriMode === 'sqft'
+                    ? `মিস্ত্রি খরচ (${fmtNum(roomArea)} sq.ft × ${fmtNum(mistriRate)}):`
+                    : 'মিস্ত্রি খরচ (এককালীন):';
+                document.getElementById('costMistriVal').textContent = `${fmtNum(costMistri)} টাকা`;
+            }
+
+            document.getElementById('grandTotalCost').textContent = `${fmtNum(grandTotal)} টাকা`;
+
             const breakdownHTML = `
                 <li class="flex items-start gap-2">
                     <span class="text-sky-400 font-bold">•</span>
@@ -553,6 +719,18 @@
             `;
             document.getElementById('breakdownList').innerHTML = breakdownHTML;
 
+            let costShareSection = '';
+            if (grandTotal > 0 || mistriEnabled) {
+                costShareSection = `
+💰 *খরচের হিসাব:*
+• সিলিং বোর্ড: ${fmtNum(costBoard)} টাকা
+• মেইন টি: ${fmtNum(costMainT)} টাকা
+• ক্রস টি: ${fmtNum(costCrossT)} টাকা
+• ওয়াল এঙ্গেল: ${fmtNum(costWallAngle)} টাকা${mistriEnabled ? `\n• মিস্ত্রি খরচ: ${fmtNum(costMistri)} টাকা` : ''}
+💵 *সর্বমোট খরচ: ${fmtNum(grandTotal)} টাকা*
+`;
+            }
+
             latestSummaryText =
 `📐 *ফলস সিলিং মালামালের হিসাব*
 ━━━━━━━━━━━━━━━━━━
@@ -566,7 +744,7 @@
 3. ক্রস টি (${fmtNum(crossTStd)} ফিট): ${finalCrossTPcs} টি
 4. ওয়াল এঙ্গেল (${fmtNum(wallAngleStd)} ফিট): ${finalWallAnglePcs} টি
 5. হ্যাঙ্গার/ফাস্টেনার (আনুমানিক): ${totalHangers} টি
-
+${costShareSection}
 👤 তৈরি করেছেন: ইশতিয়াক হাসান রিয়াদ`;
 
             drawGridDiagram(L, W, mainSpacing, crossSpacing);
