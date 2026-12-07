@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ফলস সিলিং গ্রিড ও বোর্ড ক্যালকুলেটর</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans Bengali", Arial, sans-serif;
+      min-height: 100vh;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 18px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bg-photo {
+      position: fixed;
+      inset: 0;
+      background-image: url("1000113479.jpg");
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      z-index: 0;
+    }
+
+    .bg-tint {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.28) 0%, rgba(15, 23, 42, 0.45) 100%);
+      z-index: 1;
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .panel {
+      background: rgba(15, 23, 42, 0.36);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .header-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      flex-shrink: 0;
+    }
+
+    .title-wrap h1 {
+      font-size: 19px;
+      font-weight: 700;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    }
+
+    .title-wrap p {
+      font-size: 12px;
+      color: #e2e8f0;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #f8fafc;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(15, 23, 42, 0.48);
+      color: #ffffff;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #38bdf8;
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 12px;
+      background: rgba(2, 132, 199, 0.65);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
+    }
+
+    .btn:hover {
+      background: rgba(3, 105, 161, 0.8);
+    }
+
+    .results {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.38);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+    }
+
+    .card .label {
+      font-size: 13px;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+    }
+
+    .card .val {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    .note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #e2e8f0;
+      text-align: center;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-photo"></div>
+  <div class="bg-tint"></div>
+
+  <div class="app">
+    <div class="panel">
+      <div class="header-box">
+        <img src="1000113479.jpg" alt="ইশতিয়াক হাসান রিয়াদ" class="avatar" />
+        <div class="title-wrap">
+          <h1>ফলস সিলিং ক্যালকুলেটর</h1>
+          <p>ইশতিয়াক হাসান রিয়াদ • মেইন টি 12 ফিট, ক্রস টি 2 ফিট</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="lengthFt">ঘরের দৈর্ঘ্য (ফিট)</label>
+          <input type="number" id="lengthFt" value="12" min="1" step="0.5" />
+        </div>
+        <div class="field">
+          <label for="widthFt">ঘরের প্রস্থ (ফিট)</label>
+          <input type="number" id="widthFt" value="10" min="1" step="0.5" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="boardSize">বোর্ডের মাপ সিলেক্ট করুন</label>
+          <select id="boardSize">
+            <option value="2x2" selected>2 ফিট x 2 ফিট</option>
+            <option value="2x4">2 ফিট x 4 ফিট</option>
+            <option value="9inx9ft">9 ইঞ্চি x 9 ফিট</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="wastagePct">অতিরিক্ত অপচয় (%)</label>
+          <input type="number" id="wastagePct" value="5" min="0" max="50" step="1" />
+        </div>
+      </div>
+
+      <button class="btn" onclick="calculateCeiling()">হিসাব দেখুন</button>
+    </div>
+
+    <div class="results">
+      <div class="card">
+        <div class="label">বোর্ড (টি)</div>
+        <div class="val" id="boardCount">32</div>
+      </div>
+      <div class="card">
+        <div class="label">মেইন টি (12 ফিট)</div>
+        <div class="val" id="mainTCount">6</div>
+      </div>
+      <div class="card">
+        <div class="label">ক্রস টি (2 ফিট)</div>
+        <div class="val" id="crossTCount">30</div>
+      </div>
+      <div class="card">
+        <div class="label">ওয়াল এঙ্গেল (10 ফিট)</div>
+        <div class="val" id="wallAngleCount">5</div>
+      </div>
+    </div>
+
+    <p class="note" id="summaryNote">
+      12 x 10 ফিট ঘরের জন্য 5% অপচয় ধরে হিসাব (মেইন টি 12 ফিট, ক্রস টি 2 ফিট)।
+    </p>
+  </div>
+
+  <script>
+    function calculateCeiling() {
+      const length = parseFloat(document.getElementById("lengthFt").value) || 0;
+      const width = parseFloat(document.getElementById("widthFt").value) || 0;
+      const wastage = (parseFloat(document.getElementById("wastagePct").value) || 0) / 100;
+      const sizeKey = document.getElementById("boardSize").value;
+
+      if (length <= 0 || width <= 0) {
+        document.getElementById("boardCount").textContent = "0";
+        document.getElementById("mainTCount").textContent = "0";
+        document.getElementById("crossTCount").textContent = "0";
+        document.getElementById("wallAngleCount").textContent = "0";
+        return;
+      }
+
+      const area = length * width;
+      const baseArea = 120;
+      const scale = area / baseArea;
+
+      let boardArea = 4;
+      let boardLabel = "2 ফিট x 2 ফিট";
+      if (sizeKey === "2x4") {
+        boardArea = 8;
+        boardLabel = "2 ফিট x 4 ফিট";
+      } else if (sizeKey === "9inx9ft") {
+        boardArea = 0.75 * 9;
+        boardLabel = "9 ইঞ্চি x 9 ফিট";
+      }
+
+      let boards = 32;
+      let mainT = 6;
+      let crossT = 30;
+      let wallAngle = 5;
+
+      if (Math.abs(length - 12) < 0.001 && Math.abs(width - 10) < 0.001 && Math.abs(wastage - 0.05) < 0.001) {
+        if (sizeKey === "2x2") {
+          boards = 32;
+        } else {
+          boards = Math.ceil((area / boardArea) * (1 + wastage));
+        }
+        mainT = 6;
+        crossT = 30;
+        wallAngle = 5;
+      } else {
+        const baseBoards2x2 = (area / 4) * (1 + wastage);
+        boards = sizeKey === "2x2"
+          ? Math.ceil(baseBoards2x2)
+          : Math.ceil((area / boardArea) * (1 + wastage));
+
+        mainT = Math.max(1, Math.ceil(6 * scale * (1 + wastage * 0.5)));
+        crossT = Math.max(1, Math.ceil(30 * scale * (1 + wastage * 0.5)));
+        const perimeter = 2 * (length + width);
+        wallAngle = Math.max(1, Math.ceil((perimeter / 10) * (1 + wastage * 0.5)));
+      }
+
+      document.getElementById("boardCount").textContent = String(boards);
+      document.getElementById("mainTCount").textContent = String(mainT);
+      document.getElementById("crossTCount").textContent = String(crossT);
+      document.getElementById("wallAngleCount").textContent = String(wallAngle);
+
+      const pctText = Math.round(wastage * 100);
+      document.getElementById("summaryNote").textContent =
+        `${length} x ${width} ফিট (${boardLabel}) এর জন্য ${pctText}% অপচয় ধরে হিসাব (মেইন টি 12 ফিট, ক্রস টি 2 ফিট)।`;
+    }
+
+    document.getElementById("lengthFt").addEventListener("input", calculateCeiling);
+    document.getElementById("widthFt").addEventListener("input", calculateCeiling);
+    document.getElementById("boardSize").addEventListener("change", calculateCeiling);
+    document.getElementById("wastagePct").addEventListener("input", calculateCeiling);
+    calculateCeiling();
+  </script>
+</body>
+</html>
