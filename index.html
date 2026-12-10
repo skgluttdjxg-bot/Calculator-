@@ -323,7 +323,7 @@
                     </div>
                     <div>
                         <div class="text-2xl sm:text-3xl font-extrabold text-white num-font text-glow" id="resCrossT">0 টি</div>
-                        <p class="text-[11px] text-purple-200/90 mt-1 text-glow" id="resCrossTSub">প্রতিটি 2 ফিট লম্বা</p>
+                        <p class="text-[11px] text-purple-200/90 mt-1 text-glow" id="resCrossTSub">বোর্ডের চেয়ে 5টি কম</p>
                     </div>
                 </div>
 
@@ -676,9 +676,6 @@
                 if (preset === '9inx9ft') {
                     mainSpacing = 2;
                     crossSpacing = 0.75;
-                } else if (preset === '1x12') {
-                    mainSpacing = Math.min(bW, bL);
-                    crossSpacing = Math.max(bW, bL);
                 } else {
                     mainSpacing = Math.min(bW, bL);
                     crossSpacing = Math.max(bW, bL);
@@ -694,10 +691,8 @@
                 if (isPanelBoard) {
                     finalCrossTPcs = 0;
                 } else {
-                    const baysAlongLength = L / crossSpacing;
-                    const baysAcrossWidth = W / mainSpacing;
-                    const baseCrossTPcs = baysAlongLength * baysAcrossWidth;
-                    finalCrossTPcs = Math.ceil(baseCrossTPcs * wastageFactor * (2 / crossTStd));
+                    // বোর্ডের সংখ্যার চেয়ে ৫টি কম ক্রস টি
+                    finalCrossTPcs = Math.max(0, finalBoards - 5);
                 }
 
                 perimeter = 2 * (L + W);
@@ -713,7 +708,9 @@
             document.getElementById('resMainTSub').innerHTML = `প্রতিটি <span class="num-font">${fmtNum(mainTStd)}</span> ফিট লম্বা`;
 
             document.getElementById('resCrossT').textContent = `${finalCrossTPcs} টি`;
-            document.getElementById('resCrossTSub').innerHTML = `প্রতিটি <span class="num-font">${fmtNum(crossTStd)}</span> ফিট লম্বা`;
+            document.getElementById('resCrossTSub').innerHTML = isPanelBoard
+                ? `প্রয়োজন নেই (প্যানেল বোর্ড)`
+                : `বোর্ডের চেয়ে ৫টি কম`;
 
             document.getElementById('resWallAngle').textContent = `${finalWallAnglePcs} টি`;
             document.getElementById('resWallAngleSub').innerHTML = `প্রতিটি <span class="num-font">${fmtNum(wallAngleStd)}</span> ফিট লম্বা`;
@@ -770,7 +767,7 @@
                     ? ''
                     : `<li class="flex items-start gap-2">
                         <span class="text-purple-400 font-bold">•</span>
-                        <span><strong>ক্রস টি (<span class="num-font">${fmtNum(crossTStd)}</span> ফিট):</strong> মই-এর ধাপের মতো <span class="num-font">${fmtNum(crossSpacing)}</span> ফিট পরপর বসবে। মোট <strong class="num-font text-white">${finalCrossTPcs}</strong> টি ক্রস টি লাগবে।</span>
+                        <span><strong>ক্রস টি:</strong> সিলিং বোর্ডের সংখ্যার চেয়ে ৫টি কম অর্থাৎ মোট <strong class="num-font text-white">${finalCrossTPcs}</strong> টি ক্রস টি লাগবে।</span>
                     </li>`;
 
                 const breakdownHTML = `
@@ -806,7 +803,7 @@
 `;
                 }
 
-                const crossTShareLine = isPanelBoard ? '' : `\n• ক্রস টি (${fmtNum(crossTStd)} ফিট): ${finalCrossTPcs} টি`;
+                const crossTShareLine = isPanelBoard ? '' : `\n• ক্রস টি: ${finalCrossTPcs} টি`;
 
                 latestSummaryText =
 `📐 *ফলস সিলিং মালামালের হিসাব*
