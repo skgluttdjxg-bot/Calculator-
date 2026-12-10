@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ফলস সিলিং গ্রিড ও বোর্ড ক্যালকুলেটর - ISTIAK HASAN REYAD</title>
+    <title>ফলস সিলিং গ্রিড ও বোর্ড ক্যালকুলেটর - মা সিলিং বোর্ড এন্ড ইলেকট্রিক কর্নার</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Hind Siliguri for Bangla & Inter for crisp English numbers -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@
             font-family: 'Inter', sans-serif;
             font-variant-numeric: tabular-nums;
         }
-        /* Full-Panel Watermark Styling (Visible over dark base with floating glass panels) */
+        /* Full-Panel Watermark Styling */
         .watermark-layer {
             position: fixed;
             inset: 0;
@@ -94,7 +94,7 @@
 </head>
 <body class="min-h-screen pb-10 relative">
 
-    <!-- ==================== FULL-PANEL BACKGROUND WATERMARK (জলছাপ) ==================== -->
+    <!-- ==================== FULL-PANEL BACKGROUND WATERMARK ==================== -->
     <div class="watermark-layer" aria-hidden="true">
         <img id="panelWatermarkImg" src="1000113479.jpg" alt="জলছাপ">
         <div class="watermark-tint"></div>
@@ -109,7 +109,7 @@
             <div class="relative w-32 h-32 mx-auto flex items-center justify-center">
                 <div class="absolute inset-0 rounded-full border-2 border-blue-400 pulse-ring"></div>
                 <div class="w-28 h-28 rounded-full p-1 bg-gradient-to-tr from-blue-500 via-cyan-400 to-emerald-400 shadow-2xl overflow-hidden">
-                    <img id="splashAvatar" src="1000113479.jpg" alt="ISTIAK HASAN REYAD" class="w-full h-full object-cover object-top rounded-full bg-slate-800">
+                    <img id="splashAvatar" src="1000113479.jpg" alt="মা সিলিং বোর্ড এন্ড ইলেকট্রিক কর্নার" class="w-full h-full object-cover object-top rounded-full bg-slate-800">
                 </div>
             </div>
 
@@ -117,11 +117,11 @@
                 <span class="inline-block px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-semibold tracking-wider">
                     স্বাগতম • ফলস সিলিং ক্যালকুলেটর
                 </span>
-                <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-wide pt-1 num-font">
-                    ISTIAK HASAN REYAD
+                <h1 class="text-xl sm:text-2xl font-bold text-white tracking-wide pt-1">
+                    মা সিলিং বোর্ড এন্ড ইলেকট্রিক কর্নার
                 </h1>
                 <p class="text-xs sm:text-sm text-slate-300 font-medium tracking-wide num-font">
-                    Developed by Istiak Hasan Reyad
+                    Maa Ceiling Board & Electric Corner
                 </p>
             </div>
 
@@ -141,12 +141,12 @@
         <span id="toast-msg">হিসাব কপি করা হয়েছে!</span>
     </div>
 
-    <!-- ==================== 2. HEADER & DEVELOPER PROFILE BADGE ==================== -->
+    <!-- ==================== 2. HEADER & PROFILE BADGE ==================== -->
     <header class="bg-slate-950/75 backdrop-blur-md text-white sticky top-0 z-30 shadow-lg border-b border-white/15">
         <div class="max-w-4xl mx-auto px-3 sm:px-4 py-3">
             <div class="flex items-center justify-between pb-2.5 border-b border-white/10">
                 <div class="flex items-center gap-2.5">
-                    <div class="bg-cyan-500/20 border border-cyan-400/30 p-2 rounded-xl text-cyan-300">
+                    <div class="bg-cyan-500/20 border border-cyan-400/35 p-2 rounded-xl text-cyan-300">
                         <i class="fa-solid fa-border-all text-lg"></i>
                     </div>
                     <div>
@@ -160,16 +160,16 @@
                 </button>
             </div>
 
-            <!-- Developer Profile Card / Badge (Permanent Photo, No Change Option) -->
+            <!-- Profile Card / Badge -->
             <div class="pt-2.5 flex items-center gap-2.5">
-                <img id="headerAvatar" src="1000113479.jpg" alt="ISTIAK HASAN REYAD"
+                <img id="headerAvatar" src="1000113479.jpg" alt="মা সিলিং বোর্ড এন্ড ইলেকট্রিক কর্নার"
                     class="w-10 h-10 rounded-full object-cover object-top border-2 border-cyan-400 bg-slate-800 flex-shrink-0">
                 <div>
                     <div class="flex items-center gap-1.5">
-                        <span class="text-xs sm:text-sm font-bold text-white text-glow num-font">ISTIAK HASAN REYAD</span>
+                        <span class="text-xs sm:text-sm font-bold text-white text-glow">মা সিলিং বোর্ড এন্ড ইলেকট্রিক কর্নার</span>
                         <i class="fa-solid fa-circle-check text-cyan-400 text-xs"></i>
                     </div>
-                    <p class="text-[10px] text-slate-300 num-font text-glow">Developed by Istiak Hasan Reyad</p>
+                    <p class="text-[10px] text-slate-300 num-font text-glow">Maa Ceiling Board & Electric Corner</p>
                 </div>
             </div>
         </div>
@@ -252,8 +252,8 @@
                         <input type="number" id="mainTLength" value="12" placeholder="12" min="0" step="1" onfocus="clearZeroOnFocus(this)" oninput="calculate()"
                             class="w-full text-base font-bold text-white bg-slate-950/55 border border-white/25 focus:border-cyan-400 rounded-xl px-3 py-2 outline-none num-font">
                     </div>
-                    <div>
-                        <label for="crossTLength" class="block text-xs font-semibold text-slate-200 mb-1 text-glow">ক্রস টি দৈর্ঘ্য (ফিট)</label>
+                    <div id="crossTInputGroup">
+                        <label for="crossTLength" id="crossTLabelText" class="block text-xs font-semibold text-slate-200 mb-1 text-glow">ক্রস টি দৈর্ঘ্য (ফিট)</label>
                         <input type="number" id="crossTLength" value="2" placeholder="2" min="0" step="0.5" onfocus="clearZeroOnFocus(this)" oninput="calculate()"
                             class="w-full text-base font-bold text-white bg-slate-950/55 border border-white/25 focus:border-cyan-400 rounded-xl px-3 py-2 outline-none num-font">
                     </div>
@@ -264,14 +264,14 @@
                     </div>
                     <div>
                         <label for="wastagePercent" class="block text-xs font-semibold text-slate-200 mb-1 text-glow">অতিরিক্ত অপচয় (%)</label>
-                        <input type="number" id="wastagePercent" value="5" placeholder="5" min="0" max="50" step="1" onfocus="clearZeroOnFocus(this)" oninput="calculate()"
+                        <input type="number" id="wastagePercent" value="0" placeholder="0" min="0" max="50" step="1" onfocus="clearZeroOnFocus(this)" oninput="calculate()"
                             class="w-full text-base font-bold text-white bg-slate-950/55 border border-white/25 focus:border-cyan-400 rounded-xl px-3 py-2 outline-none num-font">
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Section 3: 4 Clean Material Result Cards -->
+        <!-- Section 3: Material Result Cards -->
         <section class="floating-panel rounded-2xl p-4 sm:p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2 text-glow">
@@ -292,8 +292,8 @@
                 </div>
             </div>
 
-            <!-- 4 Non-Duplicate Result Cards -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <!-- Result Cards -->
+            <div id="resultCardsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
                 <div class="floating-subcard rounded-2xl p-3.5 flex flex-col justify-between border-sky-400/30">
                     <div class="flex items-center justify-between mb-1">
                         <span class="text-xs font-bold text-sky-200 text-glow">সিলিং বোর্ড</span>
@@ -316,7 +316,7 @@
                     </div>
                 </div>
 
-                <div class="floating-subcard rounded-2xl p-3.5 flex flex-col justify-between border-purple-400/30">
+                <div id="crossTResultCard" class="floating-subcard rounded-2xl p-3.5 flex flex-col justify-between border-purple-400/30">
                     <div class="flex items-center justify-between mb-1">
                         <span class="text-xs font-bold text-purple-200 text-glow">ক্রস টি (Cross T)</span>
                         <i class="fa-solid fa-bars text-purple-400"></i>
@@ -343,7 +343,7 @@
             <div class="mt-4 floating-subcard rounded-xl p-3.5 text-xs sm:text-sm text-slate-100 space-y-2">
                 <div class="font-bold text-white flex items-center gap-1.5 text-glow">
                     <i class="fa-solid fa-circle-info text-cyan-400"></i>
-                    <span>কাজের সংক্ষিপ্ত বিবরণ (মই-সিস্টেম):</span>
+                    <span>কাজের সংক্ষিপ্ত বিবরণ:</span>
                 </div>
                 <ul class="space-y-1.5 pl-1 text-slate-200 text-glow" id="breakdownList">
                     <li>ঘরের দৈর্ঘ্য ও প্রস্থ বসালে হিসাবের বিবরণ এখানে দেখাবে।</li>
@@ -356,18 +356,18 @@
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2 text-glow">
                     <span class="w-7 h-7 rounded-lg bg-sky-500/25 border border-sky-400/35 text-sky-200 flex items-center justify-center text-sm font-bold num-font">4</span>
-                    সিলিং গ্রিড নকশা (লাইভ লেআউট)
+                    সিলিং বিন্যাস নকশা
                 </h2>
-                <div class="flex flex-wrap items-center gap-3 text-xs font-medium text-slate-200 text-glow">
+                <div id="diagramLegend" class="flex flex-wrap items-center gap-3 text-xs font-medium text-slate-200 text-glow">
                     <span class="flex items-center gap-1.5">
                         <span class="w-3.5 h-3.5 rounded-sm border-2 border-emerald-400 bg-emerald-950 inline-block"></span>
                         ওয়াল এঙ্গেল
                     </span>
-                    <span class="flex items-center gap-1.5">
+                    <span id="legendMainT" class="flex items-center gap-1.5">
                         <span class="w-4 h-1 bg-amber-400 inline-block rounded"></span>
                         মেইন টি
                     </span>
-                    <span class="flex items-center gap-1.5">
+                    <span id="legendCrossT" class="flex items-center gap-1.5">
                         <span class="w-4 h-0.5 bg-purple-400 inline-block rounded"></span>
                         ক্রস টি
                     </span>
@@ -379,12 +379,12 @@
                     <canvas id="gridCanvas" class="max-w-full rounded-lg"></canvas>
                 </div>
                 <p id="diagramCaption" class="text-xs text-slate-300 mt-2.5 text-center">
-                    ঘরের মাপ বসালে সিলিং গ্রিড নকশা এখানে দেখাবে।
+                    ঘরের মাপ বসালে সিলিং বিন্যাস নকশা এখানে দেখাবে।
                 </p>
             </div>
         </section>
 
-        <!-- Section 5: Bottom Cost Calculator (User Rates + Optional Mistri Cost) -->
+        <!-- Section 5: Bottom Cost Calculator -->
         <section class="floating-panel rounded-2xl p-4 sm:p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2 text-glow">
@@ -394,7 +394,7 @@
                 <span class="text-xs text-slate-300 text-glow">টাকা (BDT)</span>
             </div>
 
-            <!-- Per-Piece Rate Inputs (User enters own rates) -->
+            <!-- Per-Piece Rate Inputs -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div>
                     <label for="rateBoard" class="block text-xs font-semibold text-sky-200 mb-1 text-glow">সিলিং বোর্ড রেট (প্রতি টি)</label>
@@ -406,7 +406,7 @@
                     <input type="number" id="rateMainT" value="0" placeholder="0" min="0" step="1" onfocus="clearZeroOnFocus(this)" oninput="calculate()"
                         class="w-full text-base font-bold text-white bg-slate-950/55 border border-white/25 focus:border-cyan-400 rounded-xl px-3 py-2 outline-none num-font">
                 </div>
-                <div>
+                <div id="rateCrossTGroup">
                     <label for="rateCrossT" class="block text-xs font-semibold text-purple-200 mb-1 text-glow">ক্রস টি রেট (প্রতি টি)</label>
                     <input type="number" id="rateCrossT" value="0" placeholder="0" min="0" step="1" onfocus="clearZeroOnFocus(this)" oninput="calculate()"
                         class="w-full text-base font-bold text-white bg-slate-950/55 border border-white/25 focus:border-cyan-400 rounded-xl px-3 py-2 outline-none num-font">
@@ -456,7 +456,7 @@
                     <span id="costMainTLabel">মেইন টি খরচ:</span>
                     <span class="font-bold text-white num-font" id="costMainTVal">0 টাকা</span>
                 </div>
-                <div class="flex items-center justify-between text-slate-200 text-glow">
+                <div id="costCrossTRow" class="flex items-center justify-between text-slate-200 text-glow">
                     <span id="costCrossTLabel">ক্রস টি খরচ:</span>
                     <span class="font-bold text-white num-font" id="costCrossTVal">0 টাকা</span>
                 </div>
@@ -475,10 +475,10 @@
             </div>
         </section>
 
-        <!-- Developer Footer Credit -->
+        <!-- Footer Credit -->
         <footer class="floating-panel rounded-2xl py-3 px-4 text-center text-xs text-slate-200 space-y-1 text-glow">
-            <p class="font-bold text-white num-font">তৈরি করেছেন: ISTIAK HASAN REYAD</p>
-            <p class="num-font text-[11px] text-slate-300">Developed by Istiak Hasan Reyad • False Ceiling Calculator</p>
+            <p class="font-bold text-white">মা সিলিং বোর্ড এন্ড ইলেকট্রিক কর্নার</p>
+            <p class="num-font text-[11px] text-slate-300">Maa Ceiling Board & Electric Corner • False Ceiling Calculator</p>
         </footer>
 
     </main>
@@ -490,7 +490,7 @@
                 <rect width="128" height="128" rx="64" fill="#1e293b"/>
                 <circle cx="64" cy="48" r="22" fill="#38bdf8"/>
                 <path d="M24 114c0-22.091 17.909-40 40-40s40 17.909 40 40" fill="#0284c7"/>
-                <text x="64" y="55" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-weight="bold" font-size="16">IHR</text>
+                <text x="64" y="55" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-weight="bold" font-size="14">MCB</text>
             </svg>
         `);
 
@@ -530,6 +530,35 @@
         function handleBoardDropdownChange() {
             const preset = document.getElementById('boardPresetSelect').value;
             const customBox = document.getElementById('customBoardBox');
+
+            const crossTGroup = document.getElementById('crossTInputGroup');
+            const crossTResultCard = document.getElementById('crossTResultCard');
+            const resultCardsGrid = document.getElementById('resultCardsGrid');
+            const rateCrossTGroup = document.getElementById('rateCrossTGroup');
+            const legendCrossT = document.getElementById('legendCrossT');
+            const costCrossTRow = document.getElementById('costCrossTRow');
+
+            if (preset === '1x12' || preset === '9inx9ft') {
+                crossTGroup.classList.add('hidden');
+                crossTResultCard.classList.add('hidden');
+                resultCardsGrid.classList.remove('lg:grid-cols-4');
+                resultCardsGrid.classList.add('sm:grid-cols-3', 'lg:grid-cols-3');
+                rateCrossTGroup.classList.add('hidden');
+                legendCrossT.classList.add('hidden');
+                legendCrossT.classList.remove('flex');
+                costCrossTRow.classList.add('hidden');
+                costCrossTRow.classList.remove('flex');
+            } else {
+                crossTGroup.classList.remove('hidden');
+                crossTResultCard.classList.remove('hidden');
+                resultCardsGrid.classList.remove('sm:grid-cols-3', 'lg:grid-cols-3');
+                resultCardsGrid.classList.add('lg:grid-cols-4');
+                rateCrossTGroup.classList.remove('hidden');
+                legendCrossT.classList.remove('hidden');
+                legendCrossT.classList.add('flex');
+                costCrossTRow.classList.remove('hidden');
+                costCrossTRow.classList.add('flex');
+            }
 
             if (preset === 'custom') {
                 customBox.classList.remove('hidden');
@@ -586,7 +615,7 @@
             document.getElementById('mainTLength').value = '12';
             document.getElementById('crossTLength').value = '2';
             document.getElementById('wallAngleLength').value = '10';
-            document.getElementById('wastagePercent').value = '5';
+            document.getElementById('wastagePercent').value = '0';
 
             document.getElementById('rateBoard').value = '0';
             document.getElementById('rateMainT').value = '0';
@@ -596,6 +625,7 @@
             document.getElementById('mistriCalcMode').value = 'sqft';
             document.getElementById('mistriRateInput').value = '0';
             toggleMistriBox();
+            handleBoardDropdownChange();
 
             calculate();
             showToast('ডিফল্ট সেটিংস রিসেট করা হয়েছে');
@@ -612,6 +642,9 @@
             document.getElementById('roomAreaBadge').innerHTML = `মোট ক্ষেত্রফল: <span class="num-font">${fmtNum(roomArea)}</span> বর্গফুট`;
 
             const boardDim = getSelectedBoardDimensions();
+            const preset = document.getElementById('boardPresetSelect').value;
+            const isPanelBoard = (preset === '1x12' || preset === '9inx9ft');
+
             const rawMainT = parseFloat(document.getElementById('mainTLength').value);
             const rawCrossT = parseFloat(document.getElementById('crossTLength').value);
             const rawWallAngle = parseFloat(document.getElementById('wallAngleLength').value);
@@ -640,29 +673,37 @@
                 const boardArea = bW * bL;
                 finalBoards = Math.ceil((roomArea / boardArea) * wastageFactor);
 
-                const preset = document.getElementById('boardPresetSelect').value;
                 if (preset === '9inx9ft') {
                     mainSpacing = 2;
                     crossSpacing = 0.75;
+                } else if (preset === '1x12') {
+                    mainSpacing = Math.min(bW, bL);
+                    crossSpacing = Math.max(bW, bL);
                 } else {
                     mainSpacing = Math.min(bW, bL);
                     crossSpacing = Math.max(bW, bL);
                 }
 
-                const mainLinesCount = Math.floor(W / mainSpacing) + 1;
-                const rawMainTRunningFt = mainLinesCount * L;
-                const extraWastageMultiplier = wastage > 5 ? (1 + (wastage - 5) / 100) : (wastage < 5 ? (0.95 + wastage / 100) : 1);
-                finalMainTPcs = Math.ceil((rawMainTRunningFt * extraWastageMultiplier) / mainTStd);
+                // দুই পাশের ওয়াল এঙ্গেলের সাথে থাকা ২টি মেইন টি বাদ দিয়ে হিসাব
+                const totalMainLines = Math.floor(W / mainSpacing) + 1;
+                const innerMainLinesCount = Math.max(0, totalMainLines - 2);
+                const rawMainTRunningFt = innerMainLinesCount * L;
+                finalMainTPcs = Math.ceil((rawMainTRunningFt * wastageFactor) / mainTStd);
 
-                const baysAlongLength = L / crossSpacing;
-                const baysAcrossWidth = W / mainSpacing;
-                const baseCrossTPcs = baysAlongLength * baysAcrossWidth;
-                finalCrossTPcs = Math.ceil(baseCrossTPcs * extraWastageMultiplier * (2 / crossTStd));
+                // প্যানেল বোর্ডের (1x12 এবং 9 ইঞ্চি × 9 ফিট) ক্ষেত্রে ক্রস টি লাগবে না
+                if (isPanelBoard) {
+                    finalCrossTPcs = 0;
+                } else {
+                    const baysAlongLength = L / crossSpacing;
+                    const baysAcrossWidth = W / mainSpacing;
+                    const baseCrossTPcs = baysAlongLength * baysAcrossWidth;
+                    finalCrossTPcs = Math.ceil(baseCrossTPcs * wastageFactor * (2 / crossTStd));
+                }
 
                 perimeter = 2 * (L + W);
                 finalWallAnglePcs = Math.ceil((perimeter * wastageFactor) / wallAngleStd);
 
-                totalHangers = Math.max(mainLinesCount * Math.max(1, Math.ceil(L / 4)), Math.ceil(roomArea / 20));
+                totalHangers = Math.max(Math.max(1, innerMainLinesCount) * Math.max(1, Math.ceil(L / 4)), Math.ceil(roomArea / 20));
             }
 
             document.getElementById('resBoards').textContent = `${finalBoards} টি`;
@@ -680,7 +721,7 @@
             // Cost Calculation
             const rBoard = Math.max(0, parseFloat(document.getElementById('rateBoard').value) || 0);
             const rMainT = Math.max(0, parseFloat(document.getElementById('rateMainT').value) || 0);
-            const rCrossT = Math.max(0, parseFloat(document.getElementById('rateCrossT').value) || 0);
+            const rCrossT = isPanelBoard ? 0 : Math.max(0, parseFloat(document.getElementById('rateCrossT').value) || 0);
             const rWallAngle = Math.max(0, parseFloat(document.getElementById('rateWallAngle').value) || 0);
 
             const costBoard = finalBoards * rBoard;
@@ -725,6 +766,13 @@
             document.getElementById('grandTotalCost').textContent = `${fmtNum(grandTotal)} টাকা`;
 
             if (hasRoom && boardDim) {
+                const crossTBreakdown = isPanelBoard
+                    ? ''
+                    : `<li class="flex items-start gap-2">
+                        <span class="text-purple-400 font-bold">•</span>
+                        <span><strong>ক্রস টি (<span class="num-font">${fmtNum(crossTStd)}</span> ফিট):</strong> মই-এর ধাপের মতো <span class="num-font">${fmtNum(crossSpacing)}</span> ফিট পরপর বসবে। মোট <strong class="num-font text-white">${finalCrossTPcs}</strong> টি ক্রস টি লাগবে।</span>
+                    </li>`;
+
                 const breakdownHTML = `
                     <li class="flex items-start gap-2">
                         <span class="text-sky-400 font-bold">•</span>
@@ -732,12 +780,9 @@
                     </li>
                     <li class="flex items-start gap-2">
                         <span class="text-amber-400 font-bold">•</span>
-                        <span><strong>মেইন টি (<span class="num-font">${fmtNum(mainTStd)}</span> ফিট):</strong> দৈর্ঘ্য বরাবর <span class="num-font">${fmtNum(mainSpacing)}</span> ফিট পরপর বসবে। মোট <strong class="num-font text-white">${finalMainTPcs}</strong> টি মেইন টি লাগবে।</span>
+                        <span><strong>মেইন টি (<span class="num-font">${fmtNum(mainTStd)}</span> ফিট):</strong> দুই পাশের ওয়াল এঙ্গেলের সাথে থাকা ২টি মেইন টি বাদ দিয়ে <span class="num-font">${fmtNum(mainSpacing)}</span> ফিট পরপর বসবে। মোট <strong class="num-font text-white">${finalMainTPcs}</strong> টি মেইন টি লাগবে।</span>
                     </li>
-                    <li class="flex items-start gap-2">
-                        <span class="text-purple-400 font-bold">•</span>
-                        <span><strong>ক্রস টি (<span class="num-font">${fmtNum(crossTStd)}</span> ফিট):</strong> মই-এর ধাপের মতো <span class="num-font">${fmtNum(crossSpacing)}</span> ফিট পরপর বসবে। মোট <strong class="num-font text-white">${finalCrossTPcs}</strong> টি ক্রস টি লাগবে।</span>
-                    </li>
+                    ${crossTBreakdown}
                     <li class="flex items-start gap-2">
                         <span class="text-emerald-400 font-bold">•</span>
                         <span><strong>ওয়াল এঙ্গেল (<span class="num-font">${fmtNum(wallAngleStd)}</span> ফিট):</strong> ঘরের চারপাশের দেয়ালের পরিধি <span class="num-font">${fmtNum(perimeter)}</span> ফিটের জন্য মোট <strong class="num-font text-white">${finalWallAnglePcs}</strong> টি ওয়াল এঙ্গেল লাগবে।</span>
@@ -751,15 +796,17 @@
 
                 let costShareSection = '';
                 if (grandTotal > 0 || mistriEnabled) {
+                    const crossTCostLine = isPanelBoard ? '' : `\n• ক্রস টি: ${fmtNum(costCrossT)} টাকা`;
                     costShareSection = `
 💰 *খরচের হিসাব:*
 • সিলিং বোর্ড: ${fmtNum(costBoard)} টাকা
-• মেইন টি: ${fmtNum(costMainT)} টাকা
-• ক্রস টি: ${fmtNum(costCrossT)} টাকা
+• মেইন টি: ${fmtNum(costMainT)} টাকা${crossTCostLine}
 • ওয়াল এঙ্গেল: ${fmtNum(costWallAngle)} টাকা${mistriEnabled ? `\n• মিস্ত্রি খরচ: ${fmtNum(costMistri)} টাকা` : ''}
 💵 *সর্বমোট খরচ: ${fmtNum(grandTotal)} টাকা*
 `;
                 }
+
+                const crossTShareLine = isPanelBoard ? '' : `\n• ক্রস টি (${fmtNum(crossTStd)} ফিট): ${finalCrossTPcs} টি`;
 
                 latestSummaryText =
 `📐 *ফলস সিলিং মালামালের হিসাব*
@@ -769,15 +816,14 @@
 📊 অতিরিক্ত অপচয়: ${fmtNum(wastage)}%
 
 ✅ *প্রয়োজনীয় মালামাল:*
-1. সিলিং বোর্ড (${boardLabel}): ${finalBoards} টি
-2. মেইন টি (${fmtNum(mainTStd)} ফিট): ${finalMainTPcs} টি
-3. ক্রস টি (${fmtNum(crossTStd)} ফিট): ${finalCrossTPcs} টি
-4. ওয়াল এঙ্গেল (${fmtNum(wallAngleStd)} ফিট): ${finalWallAnglePcs} টি
-5. হ্যাঙ্গার/ফাস্টেনার (আনুমানিক): ${totalHangers} টি
+• সিলিং বোর্ড (${boardLabel}): ${finalBoards} টি
+• মেইন টি (${fmtNum(mainTStd)} ফিট): ${finalMainTPcs} টি${crossTShareLine}
+• ওয়াল এঙ্গেল (${fmtNum(wallAngleStd)} ফিট): ${finalWallAnglePcs} টি
+• হ্যাঙ্গার/ফাস্টেনার (আনুমানিক): ${totalHangers} টি
 ${costShareSection}
-👤 তৈরি করেছেন: ISTIAK HASAN REYAD`;
+🏪 মা সিলিং বোর্ড এন্ড ইলেকট্রিক কর্নার`;
 
-                drawGridDiagram(L, W, mainSpacing, crossSpacing);
+                drawGridDiagram(L, W, mainSpacing, crossSpacing, isPanelBoard, boardDim);
             } else {
                 document.getElementById('breakdownList').innerHTML = '<li>ঘরের দৈর্ঘ্য ও প্রস্থ বসালে হিসাবের বিবরণ এখানে দেখাবে।</li>';
                 latestSummaryText = '';
@@ -805,10 +851,10 @@ ${costShareSection}
             ctx.fillStyle = '#94a3b8';
             ctx.font = '600 13px "Hind Siliguri", "Inter", sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('ঘরের মাপ বসালে সিলিং গ্রিড নকশা এখানে দেখাবে', canvasW / 2, canvasH / 2);
+            ctx.fillText('ঘরের মাপ বসালে সিলিং বিন্যাস নকশা এখানে দেখাবে', canvasW / 2, canvasH / 2);
         }
 
-        function drawGridDiagram(L, W, mainSpacing, crossSpacing) {
+        function drawGridDiagram(L, W, mainSpacing, crossSpacing, isPanelBoard, boardDim) {
             const canvas = document.getElementById('gridCanvas');
             const wrapper = document.getElementById('canvasWrapper');
             const ctx = canvas.getContext('2d');
@@ -843,17 +889,31 @@ ${costShareSection}
             ctx.fillStyle = '#1e293b';
             ctx.fillRect(startX, startY, drawW, drawH);
 
-            const baysAlongL = Math.ceil(L / crossSpacing);
             const baysAcrossW = Math.ceil(W / mainSpacing);
+            const baysAlongL = Math.ceil(L / crossSpacing);
 
-            ctx.strokeStyle = '#c084fc';
-            ctx.lineWidth = 1.5;
-            for (let c = 1; c < baysAlongL; c++) {
-                const x = startX + Math.min(c * crossSpacing, L) * scale;
-                ctx.beginPath();
-                ctx.moveTo(x, startY);
-                ctx.lineTo(x, startY + drawH);
-                ctx.stroke();
+            if (!isPanelBoard) {
+                ctx.strokeStyle = '#c084fc';
+                ctx.lineWidth = 1.5;
+                for (let c = 1; c < baysAlongL; c++) {
+                    const x = startX + Math.min(c * crossSpacing, L) * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(x, startY);
+                    ctx.lineTo(x, startY + drawH);
+                    ctx.stroke();
+                }
+            } else {
+                const stripW = boardDim ? Math.max(0.25, boardDim.bW) : 1;
+                const stripCount = Math.ceil(L / stripW);
+                ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+                ctx.lineWidth = 1;
+                for (let s = 1; s < stripCount; s++) {
+                    const x = startX + Math.min(s * stripW, L) * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(x, startY);
+                    ctx.lineTo(x, startY + drawH);
+                    ctx.stroke();
+                }
             }
 
             ctx.strokeStyle = '#f59e0b';
@@ -878,7 +938,11 @@ ${costShareSection}
 
             ctx.fillStyle = '#94a3b8';
             ctx.font = '500 11px "Hind Siliguri", "Inter", sans-serif';
-            ctx.fillText(`মোট গ্রিড ঘর: ${baysAcrossW * baysAlongL} টি`, startX + drawW / 2, startY + drawH + 20);
+            ctx.fillText(
+                isPanelBoard ? `প্যানেল বোর্ড লেআউট (${boardDim ? boardDim.label : ''})` : `মোট গ্রিড ঘর: ${baysAcrossW * baysAlongL} টি`,
+                startX + drawW / 2,
+                startY + drawH + 20
+            );
 
             ctx.save();
             ctx.translate(startX - 14, startY + drawH / 2);
@@ -954,6 +1018,7 @@ ${costShareSection}
 
         window.onload = function () {
             initPermanentPhoto();
+            handleBoardDropdownChange();
             calculate();
             setTimeout(() => {
                 closeSplash();
