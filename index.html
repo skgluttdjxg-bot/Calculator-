@@ -138,7 +138,7 @@
     <!-- Toast Notification -->
     <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 border border-white/20 text-white px-5 py-3 rounded-full shadow-xl text-sm font-medium flex items-center gap-2 transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
         <i class="fa-solid fa-circle-check text-emerald-400"></i>
-        <span id="toast-msg">হিসাব কপি করা হয়েছে!</span>
+        <span id="toast-msg" class="num-font">Estimate copied!</span>
     </div>
 
     <!-- ==================== 2. HEADER & PROFILE BADGE ==================== -->
@@ -280,18 +280,6 @@
                     <span class="w-7 h-7 rounded-lg bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 flex items-center justify-center text-sm font-bold num-font">3</span>
                     প্রয়োজনীয় মালামালের হিসাব
                 </h2>
-                <div class="flex items-center gap-2">
-                    <button onclick="copyEstimate()"
-                        class="bg-slate-900/80 hover:bg-slate-900 active:scale-95 text-white border border-white/20 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
-                        <i class="fa-regular fa-copy"></i>
-                        <span>হিসাব কপি করুন</span>
-                    </button>
-                    <button onclick="shareAllApps()"
-                        class="bg-cyan-600/85 hover:bg-cyan-600 active:scale-95 text-white border border-cyan-400/30 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-share-nodes text-base"></i>
-                        <span>শেয়ার</span>
-                    </button>
-                </div>
             </div>
 
             <!-- Result Cards -->
@@ -386,7 +374,7 @@
             </div>
         </section>
 
-        <!-- Section 5: Bottom Cost Calculator -->
+        <!-- Section 5: Bottom Cost Calculator & Bottom Share Actions -->
         <section class="floating-panel rounded-2xl p-4 sm:p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2 text-glow">
@@ -474,6 +462,20 @@
                     <span class="text-sm sm:text-base font-extrabold text-white text-glow">সর্বমোট আনুমানিক খরচ:</span>
                     <span class="text-xl sm:text-2xl font-extrabold text-emerald-300 num-font text-glow" id="grandTotalCost">0 টাকা</span>
                 </div>
+            </div>
+
+            <!-- Bottom Copy & English Share Buttons -->
+            <div class="pt-1 grid grid-cols-2 gap-3">
+                <button onclick="copyEstimate()"
+                    class="w-full py-3 px-4 bg-slate-900/85 hover:bg-slate-900 active:scale-95 text-white border border-white/20 text-xs sm:text-sm font-bold rounded-xl transition flex items-center justify-center gap-2 num-font">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Copy Estimate</span>
+                </button>
+                <button onclick="shareAllApps()"
+                    class="w-full py-3 px-4 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 active:scale-95 text-white border border-cyan-400/30 text-xs sm:text-sm font-bold rounded-xl shadow-lg shadow-cyan-950/50 transition flex items-center justify-center gap-2 num-font">
+                    <i class="fa-solid fa-share-nodes text-base"></i>
+                    <span>Share</span>
+                </button>
             </div>
         </section>
 
@@ -643,7 +645,7 @@
             handleBoardDropdownChange();
 
             calculate();
-            showToast('ডিফল্ট সেটিংস রিসেট করা হয়েছে');
+            showToast('Default settings reset');
         }
 
         function calculate() {
@@ -808,30 +810,30 @@
 
                 let costShareSection = '';
                 if (grandTotal > 0 || mistriEnabled) {
-                    const crossTCostLine = isPanelBoard ? '' : `\n• ক্রস টি: ${fmtNum(costCrossT)} টাকা`;
+                    const crossTCostLine = isPanelBoard ? '' : `\n• Cross T: ${fmtNum(costCrossT)} BDT`;
                     costShareSection = `
-💰 *খরচের হিসাব:*
-• সিলিং বোর্ড: ${fmtNum(costBoard)} টাকা
-• মেইন টি: ${fmtNum(costMainT)} টাকা${crossTCostLine}
-• ওয়াল এঙ্গেল: ${fmtNum(costWallAngle)} টাকা${mistriEnabled ? `\n• মিস্ত্রি খরচ: ${fmtNum(costMistri)} টাকা` : ''}
-💵 *সর্বমোট খরচ: ${fmtNum(grandTotal)} টাকা*
+💰 *Cost Summary:*
+• Ceiling Board: ${fmtNum(costBoard)} BDT
+• Main T: ${fmtNum(costMainT)} BDT${crossTCostLine}
+• Wall Angle: ${fmtNum(costWallAngle)} BDT${mistriEnabled ? `\n• Mistri Cost: ${fmtNum(costMistri)} BDT` : ''}
+💵 *Grand Total: ${fmtNum(grandTotal)} BDT*
 `;
                 }
 
-                const crossTShareLine = isPanelBoard ? '' : `\n• ক্রস টি: ${finalCrossTPcs} টি`;
+                const crossTShareLine = isPanelBoard ? '' : `\n• Cross T: ${finalCrossTPcs} pcs`;
 
                 latestSummaryText =
-`📐 *ফলস সিলিং মালামালের হিসাব*
+`📐 *False Ceiling Estimate*
 ━━━━━━━━━━━━━━━━━━
-🏠 ঘরের মাপ: ${fmtNum(L)} × ${fmtNum(W)} ফিট (${fmtNum(roomArea)} বর্গফুট)
-🔲 বোর্ডের মাপ: ${boardLabel}
-📊 অতিরিক্ত অপচয়: ${fmtNum(wastage)}%
+🏠 Room Size: ${fmtNum(L)} × ${fmtNum(W)} ft (${fmtNum(roomArea)} sq.ft)
+🔲 Board Size: ${boardLabel}
+📊 Extra Wastage: ${fmtNum(wastage)}%
 
-✅ *প্রয়োজনীয় মালামাল:*
-• সিলিং বোর্ড (${boardLabel}): ${finalBoards} টি
-• মেইন টি (${fmtNum(mainTStd)} ফিট): ${finalMainTPcs} টি${crossTShareLine}
-• ওয়াল এঙ্গেল (${fmtNum(wallAngleStd)} ফিট): ${finalWallAnglePcs} টি
-• হ্যাঙ্গার/ফাস্টেনার (আনুমানিক): ${totalHangers} টি
+✅ *Required Materials:*
+• Ceiling Board (${boardLabel}): ${finalBoards} pcs
+• Main T (${fmtNum(mainTStd)} ft): ${finalMainTPcs} pcs${crossTShareLine}
+• Wall Angle (${fmtNum(wallAngleStd)} ft): ${finalWallAnglePcs} pcs
+• Hangers / Fasteners (Approx.): ${totalHangers} pcs
 ${costShareSection}
 🏪 মা সিলিং বোর্ড এন্ড ইলেকট্রিক কর্নার
 💻 Developed by Istiak H. Reyad`;
@@ -986,25 +988,25 @@ ${costShareSection}
 
         function copyEstimate() {
             if (!latestSummaryText) {
-                showToast('আগে ঘরের মাপ বসান');
+                showToast('Please enter room dimensions first');
                 return;
             }
             if (copyTextSilently(latestSummaryText)) {
-                showToast('হিসাব কপি হয়েছে! এখন যেকোনো জায়গায় পেস্ট করুন');
+                showToast('Estimate copied! Paste anywhere');
             } else {
-                showToast('কপি করতে সমস্যা হয়েছে, আবার চেষ্টা করুন');
+                showToast('Failed to copy, please try again');
             }
         }
 
         async function shareAllApps() {
             if (!latestSummaryText) {
-                showToast('আগে ঘরের মাপ বসান');
+                showToast('Please enter room dimensions first');
                 return;
             }
             if (navigator.share) {
                 try {
                     await navigator.share({
-                        title: 'ফলস সিলিং মালামালের হিসাব',
+                        title: 'False Ceiling Estimate - Developed by Istiak H. Reyad',
                         text: latestSummaryText
                     });
                     return;
@@ -1013,7 +1015,7 @@ ${costShareSection}
                 }
             }
             copyTextSilently(latestSummaryText);
-            showToast('হিসাব কপি হয়েছে! WhatsApp, IMO, Messenger বা Gmail খুলে পেস্ট করুন');
+            showToast('Estimate copied! Open WhatsApp, IMO, Messenger, or Gmail to paste');
         }
 
         function showToast(msg) {
