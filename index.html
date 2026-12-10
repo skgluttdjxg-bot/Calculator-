@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> মা- সিলিংবোর্ড এন্ড ইলেক্ট্রিক কর্নার - মোঃ সাজ্জাদ হোসেন সুমন </title>
+    <title>ফলস সিলিং গ্রিড ও বোর্ড ক্যালকুলেটর - ISTIAK HASAN REYAD</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Hind Siliguri for Bangla & Inter for crisp English numbers -->
@@ -225,8 +225,8 @@
                     <select id="boardPresetSelect" onchange="handleBoardDropdownChange()"
                         class="w-full text-sm sm:text-base font-bold text-white bg-slate-950/65 border border-cyan-400/35 focus:border-cyan-400 rounded-xl px-3.5 py-3 outline-none transition">
                         <option value="2x2" selected class="bg-slate-900 text-white">2 × 2 ফিট (স্ট্যান্ডার্ড বোর্ড)</option>
-                        <option value="2x4" class="bg-slate-900 text-white">2 × 4 ফিট (বড় বোর্ড)</option>
-                        <option value="9inx9ft" class="bg-slate-900 text-white">9 ইঞ্চি × 9 ফিট (প্যানেল / স্ট্রিপ বোর্ড)</option>
+                        <option value="1x12" class="bg-slate-900 text-white">1 × 12 ফিট (লম্বা বোর্ড)</option>
+                        <option value="9inx9ft" class="bg-slate-900 text-white">9 ইঞ্চি × 9 ফিট (প্যানেল স্ট্রিপ বোর্ড)</option>
                         <option value="custom" class="bg-slate-900 text-white">কাস্টম মাপ (নিজে লিখুন)</option>
                     </select>
                 </div>
@@ -284,9 +284,9 @@
                         <i class="fa-regular fa-copy"></i>
                         <span>হিসাব কপি করুন</span>
                     </button>
-                    <button onclick="shareWhatsApp()"
-                        class="bg-emerald-600/85 hover:bg-emerald-600 active:scale-95 text-white border border-emerald-400/30 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
+                    <button onclick="shareAllApps()"
+                        class="bg-cyan-600/85 hover:bg-cyan-600 active:scale-95 text-white border border-cyan-400/30 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-share-nodes text-base"></i>
                         <span>শেয়ার</span>
                     </button>
                 </div>
@@ -564,8 +564,8 @@
             }
             if (preset === '2x2') {
                 return { bW: 2, bL: 2, label: '2 × 2 ফিট' };
-            } else if (preset === '2x4') {
-                return { bW: 2, bL: 4, label: '2 × 4 ফিট' };
+            } else if (preset === '1x12') {
+                return { bW: 1, bL: 12, label: '1 × 12 ফিট' };
             } else if (preset === '9inx9ft') {
                 return { bW: 0.75, bL: 9, label: '9 ইঞ্চি × 9 ফিট' };
             } else {
@@ -889,13 +889,9 @@ ${costShareSection}
             ctx.restore();
         }
 
-        function copyEstimate() {
-            if (!latestSummaryText) {
-                showToast('আগে ঘরের মাপ বসান');
-                return;
-            }
+        function copyTextSilently(text) {
             const textArea = document.createElement('textarea');
-            textArea.value = latestSummaryText;
+            textArea.value = text;
             textArea.style.position = 'fixed';
             textArea.style.left = '-9999px';
             document.body.appendChild(textArea);
@@ -903,20 +899,44 @@ ${costShareSection}
             textArea.select();
             try {
                 document.execCommand('copy');
-                showToast('হিসাব কপি হয়েছে! এখন যেকোনো জায়গায় পেস্ট করুন');
+                return true;
             } catch (err) {
-                showToast('কপি করতে সমস্যা হয়েছে, আবার চেষ্টা করুন');
+                return false;
+            } finally {
+                document.body.removeChild(textArea);
             }
-            document.body.removeChild(textArea);
         }
 
-        function shareWhatsApp() {
+        function copyEstimate() {
             if (!latestSummaryText) {
                 showToast('আগে ঘরের মাপ বসান');
                 return;
             }
-            const url = `https://wa.me/?text=${encodeURIComponent(latestSummaryText)}`;
-            window.open(url, '_blank');
+            if (copyTextSilently(latestSummaryText)) {
+                showToast('হিসাব কপি হয়েছে! এখন যেকোনো জায়গায় পেস্ট করুন');
+            } else {
+                showToast('কপি করতে সমস্যা হয়েছে, আবার চেষ্টা করুন');
+            }
+        }
+
+        async function shareAllApps() {
+            if (!latestSummaryText) {
+                showToast('আগে ঘরের মাপ বসান');
+                return;
+            }
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'ফলস সিলিং মালামালের হিসাব',
+                        text: latestSummaryText
+                    });
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+            copyTextSilently(latestSummaryText);
+            showToast('হিসাব কপি হয়েছে! WhatsApp, IMO, Messenger বা Gmail খুলে পেস্ট করুন');
         }
 
         function showToast(msg) {
